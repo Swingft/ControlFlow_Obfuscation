@@ -1,0 +1,1610 @@
+{
+  "class": [
+    {
+      "target": "LaunchEnviromentsTableViewController",
+      "replacement": "IBViewController"
+    },
+    {
+      "target": "Mixer",
+      "replacement": "AsyncExampleGroup"
+    },
+    {
+      "target": "WallpaperBaseViewController",
+      "replacement": "ProcessParser"
+    },
+    {
+      "target": "Arguments",
+      "replacement": "DefaultImageHandler"
+    },
+    {
+      "target": "MultipleImageCollectionViewCell",
+      "replacement": "ProjectFAQsCell"
+    },
+    {
+      "target": "BN0021",
+      "replacement": "UserAgent"
+    },
+    {
+      "target": "OCKInstructionsTaskViewController",
+      "replacement": "CountDownLatch"
+    },
+    {
+      "target": "FetchedResultPublisher",
+      "replacement": "RaspberryGPIO"
+    },
+    {
+      "target": "ProjectRisksDisclaimerCellViewModel",
+      "replacement": "LinkButton"
+    },
+    {
+      "target": "Mark",
+      "replacement": "FTS4Config"
+    },
+    {
+      "target": "SpringAnimation",
+      "replacement": "ElementInspectorViewCode"
+    },
+    {
+      "target": "ConditionLayer",
+      "replacement": "TableViewDiffCalculator"
+    },
+    {
+      "target": "PaddingCell",
+      "replacement": "ComponentExtensionsFilterTask"
+    },
+    {
+      "target": "LabelAttributesSectionDataSource",
+      "replacement": "S3ConfigView"
+    },
+    {
+      "target": "ColorImage",
+      "replacement": "DiscoveryPostcardCell"
+    },
+    {
+      "target": "StateMapper",
+      "replacement": "AnimatableButton"
+    },
+    {
+      "target": "DemoChatViewController",
+      "replacement": "Url"
+    },
+    {
+      "target": "CPCDashboardList",
+      "replacement": "Mini"
+    },
+    {
+      "target": "PrefWindow",
+      "replacement": "InteractiveAnimator"
+    },
+    {
+      "target": "CUtil",
+      "replacement": "BVideoInfoPlugin"
+    },
+    {
+      "target": "IOSDeviceDiscovery",
+      "replacement": "Decryptor"
+    },
+    {
+      "target": "DatabaseViewController",
+      "replacement": "AnimatedSwitchesViewController"
+    },
+    {
+      "target": "Coordinate",
+      "replacement": "AnimatedImageConfiguration"
+    },
+    {
+      "target": "URLImageFileStore",
+      "replacement": "HTTPServerRequestDecoder"
+    },
+    {
+      "target": "DefaultReporter",
+      "replacement": "ActivityIndicatorAnimationAudioEqualizer"
+    },
+    {
+      "target": "Swignal0Args",
+      "replacement": "RewardTrackingActivitiesCell"
+    },
+    {
+      "target": "ServiceFrequency",
+      "replacement": "NetworkActivityIndicator"
+    },
+    {
+      "target": "AppIcon",
+      "replacement": "SettingsGroupedFooterView"
+    },
+    {
+      "target": "QueryBuilder",
+      "replacement": "PledgePaymentPlanOptionLoadingView"
+    },
+    {
+      "target": "BodyParser",
+      "replacement": "Object"
+    },
+    {
+      "target": "WikipediaArticle",
+      "replacement": "MMPlayerDownloadManager"
+    },
+    {
+      "target": "ContextualHintViewController",
+      "replacement": "BaseApp"
+    },
+    {
+      "target": "Graph",
+      "replacement": "BaseRequest"
+    },
+    {
+      "target": "ActiveEventMonitor",
+      "replacement": "BrowserSchema"
+    },
+    {
+      "target": "Disk",
+      "replacement": "AutoUpdatingIndex"
+    },
+    {
+      "target": "NFXDetailsController",
+      "replacement": "FloatingPanelDefaultBehavior"
+    },
+    {
+      "target": "Samp",
+      "replacement": "BeginAnyFunction"
+    },
+    {
+      "target": "FTPopOverMenuCell",
+      "replacement": "Synchronization"
+    },
+    {
+      "target": "GPU",
+      "replacement": "Local"
+    },
+    {
+      "target": "NIOHTTPRequestHeadersValidator",
+      "replacement": "Plan"
+    }
+  ],
+  "struct": [
+    {
+      "target": "CompletionsChoiceDataModel",
+      "replacement": "Inject"
+    },
+    {
+      "target": "CreatedPullRequestContributionEdge",
+      "replacement": "Input"
+    },
+    {
+      "target": "Array2D",
+      "replacement": "ExampleContent"
+    },
+    {
+      "target": "ModeInfo",
+      "replacement": "OauthApplicationAuditEntryData"
+    },
+    {
+      "target": "ApproveVerifiableDomainInput",
+      "replacement": "Explain"
+    },
+    {
+      "target": "CoreSimulatorImage",
+      "replacement": "AddPullRequestReviewCommentInput"
+    },
+    {
+      "target": "DividedHStack",
+      "replacement": "CloseDiscussionInput"
+    }
+  ],
+  "enum": [
+    {
+      "target": "KeyChange",
+      "replacement": "URLType"
+    },
+    {
+      "target": "GalleryItem",
+      "replacement": "SubRow"
+    }
+  ],
+  "protocol": [
+    {
+      "target": "LaunchEnvironmentTableDataSourceDelegate",
+      "replacement": "ICComponent"
+    },
+    {
+      "target": "FinderAliasFile",
+      "replacement": "RewardsUseCaseOutputs"
+    },
+    {
+      "target": "FirebaseAuthServiceType",
+      "replacement": "ParseHookParametable"
+    }
+  ],
+  "function": [
+    {
+      "target": "isFlagSet",
+      "replacement": "sideMenuDidAppear"
+    },
+    {
+      "target": "iPadMini5th",
+      "replacement": "projectBannerTapped"
+    },
+    {
+      "target": "expandGlob",
+      "replacement": "contextMenuActionProvider"
+    },
+    {
+      "target": "moveToApps",
+      "replacement": "slug"
+    },
+    {
+      "target": "pinchZoomDidBegin",
+      "replacement": "adapt"
+    },
+    {
+      "target": "setContentAlignment",
+      "replacement": "getElement"
+    },
+    {
+      "target": "setContentHuggingPriorities",
+      "replacement": "manualReasons"
+    },
+    {
+      "target": "onSwipe",
+      "replacement": "addKernelAddBtn"
+    },
+    {
+      "target": "orig",
+      "replacement": "selectFunction"
+    },
+    {
+      "target": "sha3",
+      "replacement": "openGitHubIssue"
+    },
+    {
+      "target": "allModes",
+      "replacement": "onApplicationLaunch"
+    },
+    {
+      "target": "solveForT",
+      "replacement": "getBackgroundAgent"
+    },
+    {
+      "target": "wasmSimd128FloatBinOp",
+      "replacement": "getHeroImage"
+    },
+    {
+      "target": "grepPipe",
+      "replacement": "bufferAddHighlight"
+    },
+    {
+      "target": "vote",
+      "replacement": "applyIncludedItemsStackViewStyle"
+    },
+    {
+      "target": "fetchGraphCategories",
+      "replacement": "promise"
+    },
+    {
+      "target": "lineSpacingChanged",
+      "replacement": "setShortcut"
+    },
+    {
+      "target": "decodeErrorFrom",
+      "replacement": "cellPeekingLayoutPeekingLength"
+    },
+    {
+      "target": "flip",
+      "replacement": "endEncoding"
+    },
+    {
+      "target": "configureHideNavigationBar",
+      "replacement": "applyDeselectedUI"
+    },
+    {
+      "target": "featureNetNewBackersGoToPMEnabled",
+      "replacement": "todayAddingDays"
+    },
+    {
+      "target": "notifyStateDidChange",
+      "replacement": "exist"
+    },
+    {
+      "target": "pick",
+      "replacement": "storeMessage"
+    },
+    {
+      "target": "makeAndShowChooseContextDialog",
+      "replacement": "toggleAllLayerVisibility"
+    },
+    {
+      "target": "idealFrame",
+      "replacement": "roundedToNearestDay"
+    },
+    {
+      "target": "existed",
+      "replacement": "focusRingPath"
+    },
+    {
+      "target": "addVaporHTTP1Handlers",
+      "replacement": "cycle"
+    },
+    {
+      "target": "addLabel",
+      "replacement": "preferredInsertRowAnimation"
+    },
+    {
+      "target": "blockDuration",
+      "replacement": "trimmingTrailingCharacters"
+    },
+    {
+      "target": "doStaggerX",
+      "replacement": "handleAttemptToFetchMajorUpgrade"
+    },
+    {
+      "target": "drawBottomBorder",
+      "replacement": "gridLine"
+    },
+    {
+      "target": "connectionPool",
+      "replacement": "drawVerticalAlignmentBottom"
+    },
+    {
+      "target": "taskCache",
+      "replacement": "registerUnregisterReflowShortcut"
+    },
+    {
+      "target": "addPatientAndWait",
+      "replacement": "feature"
+    },
+    {
+      "target": "toCGFloat",
+      "replacement": "drawChevronDown"
+    },
+    {
+      "target": "checkAccessibilityPermission",
+      "replacement": "onAFError"
+    },
+    {
+      "target": "selectCipherSuite",
+      "replacement": "pairings"
+    },
+    {
+      "target": "fulfill",
+      "replacement": "getBottomPadding"
+    },
+    {
+      "target": "htmlFile",
+      "replacement": "coreCountCgroup1Restriction"
+    },
+    {
+      "target": "showCaseDidDismiss",
+      "replacement": "captureDevice"
+    },
+    {
+      "target": "queryItem",
+      "replacement": "nextLevelDidStopPreview"
+    },
+    {
+      "target": "asInt64",
+      "replacement": "generateBundleFunctionForString"
+    },
+    {
+      "target": "restoreBookmarkNode",
+      "replacement": "shimmer"
+    },
+    {
+      "target": "eras",
+      "replacement": "setNumberOfColumns"
+    },
+    {
+      "target": "findInvocations",
+      "replacement": "addImage"
+    },
+    {
+      "target": "card",
+      "replacement": "getPolicy"
+    },
+    {
+      "target": "moveForward",
+      "replacement": "reduceTabPanelViewAction"
+    },
+    {
+      "target": "addPage",
+      "replacement": "getBlockLists"
+    },
+    {
+      "target": "nextBatch",
+      "replacement": "wwdc17"
+    },
+    {
+      "target": "switchAction",
+      "replacement": "removingViolationMarker"
+    },
+    {
+      "target": "pow2",
+      "replacement": "extractHashtags"
+    },
+    {
+      "target": "mockFunction",
+      "replacement": "expandableTextViewDidHidePlaceholder"
+    },
+    {
+      "target": "initialItemController",
+      "replacement": "objectGroup"
+    },
+    {
+      "target": "notifyDidLoad",
+      "replacement": "convertSupportCocoaModifiers"
+    },
+    {
+      "target": "sanitize",
+      "replacement": "controllerLabelsAnimate"
+    },
+    {
+      "target": "swiftBic",
+      "replacement": "triggerFormatHSB"
+    },
+    {
+      "target": "microbe",
+      "replacement": "prepareCollapsedToFullyExpanded"
+    },
+    {
+      "target": "logVerbose",
+      "replacement": "onShowLeftButtonTapped"
+    },
+    {
+      "target": "logWarning",
+      "replacement": "typeNameForArrayElements"
+    },
+    {
+      "target": "hasMatch",
+      "replacement": "infoButtonPressed"
+    },
+    {
+      "target": "signExtend16Intoi32",
+      "replacement": "runScript"
+    },
+    {
+      "target": "watch",
+      "replacement": "preferredContentSizeChanged"
+    },
+    {
+      "target": "corpus",
+      "replacement": "didReceiveHeaderFieldData"
+    },
+    {
+      "target": "peekBytes",
+      "replacement": "assertNoInvocationsAfter"
+    },
+    {
+      "target": "toFitType",
+      "replacement": "demangleNatural"
+    },
+    {
+      "target": "addCustom",
+      "replacement": "projectProducer"
+    },
+    {
+      "target": "buildDoWhileLoop",
+      "replacement": "setFontNameForAllStyles"
+    },
+    {
+      "target": "programSubscribe",
+      "replacement": "autoPlay"
+    },
+    {
+      "target": "controllerViewDidAppear",
+      "replacement": "wasmi32EqualZero"
+    },
+    {
+      "target": "cancelAddButtonTap",
+      "replacement": "fromHexString"
+    },
+    {
+      "target": "transformAndUpdateAppData",
+      "replacement": "isAligned"
+    },
+    {
+      "target": "buildAsyncFunction",
+      "replacement": "revocation"
+    },
+    {
+      "target": "passcodeFieldDidChange",
+      "replacement": "markInUse"
+    },
+    {
+      "target": "grey",
+      "replacement": "videoViewControllerDidFinish"
+    },
+    {
+      "target": "canSave",
+      "replacement": "renderFromStringMethod"
+    },
+    {
+      "target": "mergeInPlace",
+      "replacement": "setIPMulticastIF"
+    },
+    {
+      "target": "openADC",
+      "replacement": "breathingInWasUpdated"
+    },
+    {
+      "target": "myGroup",
+      "replacement": "visitOrderedList"
+    },
+    {
+      "target": "backgroundViewDidTap",
+      "replacement": "fullURL"
+    },
+    {
+      "target": "anySpace",
+      "replacement": "lowercaseFirstChar"
+    },
+    {
+      "target": "hasGroup",
+      "replacement": "instanceVariableName"
+    },
+    {
+      "target": "compressImageData",
+      "replacement": "toSet"
+    },
+    {
+      "target": "satisfies",
+      "replacement": "disableLaunchAtLogin"
+    },
+    {
+      "target": "nvimBufAddHighlight",
+      "replacement": "game"
+    },
+    {
+      "target": "pausable",
+      "replacement": "resetClockEventsLeavingHalf"
+    },
+    {
+      "target": "hasAccount",
+      "replacement": "deleteCarePlanAndWait"
+    }
+  ],
+  "variable": [
+    {
+      "target": "onCheck",
+      "replacement": "privateDeclarations"
+    },
+    {
+      "target": "xFrac",
+      "replacement": "isPulsating"
+    },
+    {
+      "target": "ipV6",
+      "replacement": "showAllAction"
+    },
+    {
+      "target": "chan",
+      "replacement": "strokeContent"
+    },
+    {
+      "target": "halfFrameWidth",
+      "replacement": "radioButtonNotSelectedImage"
+    },
+    {
+      "target": "physical",
+      "replacement": "elementColorProvider"
+    },
+    {
+      "target": "folderBadgeGearshape",
+      "replacement": "isSame"
+    },
+    {
+      "target": "toDirPath",
+      "replacement": "buildingColumnsCircle"
+    },
+    {
+      "target": "mainMaskView",
+      "replacement": "echo"
+    },
+    {
+      "target": "testTarget",
+      "replacement": "frontToBackWindows"
+    },
+    {
+      "target": "lowerBoundIndex",
+      "replacement": "stackViewSpacingButtons"
+    },
+    {
+      "target": "hasAllowedNoSpaceLeftToken",
+      "replacement": "ringModMix"
+    },
+    {
+      "target": "kVK_ANSI_Keypad0",
+      "replacement": "tz_hour"
+    },
+    {
+      "target": "cp1Dx",
+      "replacement": "flashlightOffFill"
+    },
+    {
+      "target": "cons",
+      "replacement": "platter2FilledIpadLandscape"
+    },
+    {
+      "target": "dsymFile",
+      "replacement": "cruzeirosignCircle"
+    },
+    {
+      "target": "addButtonHidden",
+      "replacement": "icE"
+    },
+    {
+      "target": "containerHorizontalPadding",
+      "replacement": "pushStatus"
+    },
+    {
+      "target": "insertFlatBuffersEndTime",
+      "replacement": "cPath"
+    },
+    {
+      "target": "orig",
+      "replacement": "hasLabel"
+    },
+    {
+      "target": "showAppInfo",
+      "replacement": "pledgeStatusLabelView"
+    },
+    {
+      "target": "keep",
+      "replacement": "buttonHorizontalInset"
+    },
+    {
+      "target": "scaleWidth",
+      "replacement": "appEventsStateProvider"
+    },
+    {
+      "target": "swizzledSingleMethod",
+      "replacement": "navigationToolbarConfiguration"
+    },
+    {
+      "target": "isARM",
+      "replacement": "textBoxHeight"
+    },
+    {
+      "target": "paddedSwitchViewModelOffDisabled",
+      "replacement": "titleBorder1"
+    },
+    {
+      "target": "degreeByBeam",
+      "replacement": "thumbnailConfigRows"
+    },
+    {
+      "target": "toVC",
+      "replacement": "sendMessageAccess"
+    },
+    {
+      "target": "sysClose",
+      "replacement": "brazilianrealsignCircleFill"
+    },
+    {
+      "target": "grepPipe",
+      "replacement": "lhsMethod"
+    },
+    {
+      "target": "vote",
+      "replacement": "alwaysInFront"
+    },
+    {
+      "target": "unselectedColor",
+      "replacement": "trip1"
+    },
+    {
+      "target": "hiddenDirection",
+      "replacement": "romanValue"
+    },
+    {
+      "target": "copiedFile",
+      "replacement": "secWebSocketAccept"
+    },
+    {
+      "target": "hexByte",
+      "replacement": "sudo"
+    },
+    {
+      "target": "seq",
+      "replacement": "bitmapImage"
+    },
+    {
+      "target": "cssURL",
+      "replacement": "tempHeader"
+    },
+    {
+      "target": "iPadSwitch",
+      "replacement": "maximumFrameHeaderLength"
+    },
+    {
+      "target": "figureStrengthtrainingFunctional",
+      "replacement": "macbookAndIpad"
+    },
+    {
+      "target": "appKey",
+      "replacement": "objcClass"
+    },
+    {
+      "target": "contentOffsetAnimator",
+      "replacement": "qrGenerator"
+    },
+    {
+      "target": "carePlan",
+      "replacement": "ownedObjectIDs"
+    },
+    {
+      "target": "majorUpgradeAppPath",
+      "replacement": "strategies"
+    },
+    {
+      "target": "loadAccounts",
+      "replacement": "retrieveSavedText"
+    },
+    {
+      "target": "isType",
+      "replacement": "networkLoadingIndicator"
+    },
+    {
+      "target": "lowerLeadingOffset",
+      "replacement": "querySorted"
+    },
+    {
+      "target": "fullLogAction",
+      "replacement": "cAttr"
+    },
+    {
+      "target": "absPath",
+      "replacement": "voiceOverDelay"
+    },
+    {
+      "target": "publicExponent",
+      "replacement": "cssH2BorderBottomColor"
+    },
+    {
+      "target": "maxNumberOfDigits",
+      "replacement": "void"
+    },
+    {
+      "target": "confirmAnimationDuration",
+      "replacement": "maybeLine"
+    },
+    {
+      "target": "cachedDateFormatters",
+      "replacement": "isTestFile"
+    },
+    {
+      "target": "kVK_ANSI_0",
+      "replacement": "RULE_root"
+    },
+    {
+      "target": "trimSize",
+      "replacement": "delegateForLayout"
+    },
+    {
+      "target": "online",
+      "replacement": "verifiedByLabel"
+    },
+    {
+      "target": "macAddr",
+      "replacement": "isResponseSerializationError"
+    },
+    {
+      "target": "minWindowHeight",
+      "replacement": "sysOpen"
+    },
+    {
+      "target": "imgRef",
+      "replacement": "mainButtonA11yId"
+    },
+    {
+      "target": "stackBlurViewHost",
+      "replacement": "noContact"
+    },
+    {
+      "target": "capsulePortraitBottomhalfFilled",
+      "replacement": "brave"
+    },
+    {
+      "target": "oldRoot",
+      "replacement": "statusTampered"
+    },
+    {
+      "target": "caption1FontSize",
+      "replacement": "subView"
+    },
+    {
+      "target": "zhHans",
+      "replacement": "logLevel"
+    },
+    {
+      "target": "isGZipped",
+      "replacement": "concurrencyEnqueueGlobalHookAtomic"
+    },
+    {
+      "target": "lhsIdx",
+      "replacement": "onComplete"
+    },
+    {
+      "target": "keyboardWillHide",
+      "replacement": "isPlain"
+    },
+    {
+      "target": "prop",
+      "replacement": "hilitedLabelTextColorPicker"
+    },
+    {
+      "target": "utils",
+      "replacement": "cachedFramework"
+    },
+    {
+      "target": "existed",
+      "replacement": "docBadgeArrowUpFill"
+    },
+    {
+      "target": "coachMarkHint",
+      "replacement": "bridge"
+    },
+    {
+      "target": "popoverWeather",
+      "replacement": "dialFill"
+    },
+    {
+      "target": "posi",
+      "replacement": "headerLabelDistance"
+    },
+    {
+      "target": "mediumBlue",
+      "replacement": "complicationHandLength"
+    },
+    {
+      "target": "downloadTaskDidFinishDownloadingTo",
+      "replacement": "explode"
+    },
+    {
+      "target": "axisConstraint",
+      "replacement": "nudgeMajorUpgradeEventLaunchDelay"
+    },
+    {
+      "target": "newLog",
+      "replacement": "discoveryProjectCellRowValue"
+    },
+    {
+      "target": "saveDirectory",
+      "replacement": "tupla"
+    },
+    {
+      "target": "cssColor",
+      "replacement": "gear"
+    },
+    {
+      "target": "sensitiveHeaders",
+      "replacement": "httpErrno"
+    },
+    {
+      "target": "kVK_F1",
+      "replacement": "dh_YsDataLength"
+    },
+    {
+      "target": "bird",
+      "replacement": "hasChanged"
+    },
+    {
+      "target": "alignColonsNonTriggeringExamples",
+      "replacement": "useStdout"
+    },
+    {
+      "target": "taskCache",
+      "replacement": "differenceToLarger"
+    },
+    {
+      "target": "dh_gData",
+      "replacement": "kVK_VolumeDown"
+    },
+    {
+      "target": "veryLong",
+      "replacement": "autocompleteDelegate"
+    },
+    {
+      "target": "i_ii_vi_iv",
+      "replacement": "ksr_projectBacked"
+    },
+    {
+      "target": "cursorarrowClick",
+      "replacement": "bankName"
+    },
+    {
+      "target": "wallpaperBorder",
+      "replacement": "homeAction"
+    },
+    {
+      "target": "avatarData",
+      "replacement": "glow"
+    },
+    {
+      "target": "aLink",
+      "replacement": "geometrySize"
+    },
+    {
+      "target": "barColor",
+      "replacement": "classAddPrivateInstanceProperty"
+    },
+    {
+      "target": "playFill",
+      "replacement": "uiTextSmartDashesType"
+    },
+    {
+      "target": "wasmf32CompareOp",
+      "replacement": "pillCell"
+    },
+    {
+      "target": "cappedHeight",
+      "replacement": "noRsync"
+    },
+    {
+      "target": "goforward",
+      "replacement": "isApplicationExist"
+    },
+    {
+      "target": "will",
+      "replacement": "keyCommandAction"
+    },
+    {
+      "target": "iphoneGen1Slash",
+      "replacement": "mult"
+    },
+    {
+      "target": "outgoingNoTail",
+      "replacement": "newURL"
+    },
+    {
+      "target": "rawCString",
+      "replacement": "coldReadCodableEndTime"
+    },
+    {
+      "target": "tmpList",
+      "replacement": "designedCapacity"
+    },
+    {
+      "target": "virtualFormat",
+      "replacement": "subLhs"
+    },
+    {
+      "target": "bone",
+      "replacement": "killTime"
+    },
+    {
+      "target": "verticalSeparatorIndexes",
+      "replacement": "followingCount"
+    },
+    {
+      "target": "widgetManager",
+      "replacement": "commentFontPickerGrid"
+    },
+    {
+      "target": "fromColor",
+      "replacement": "shake"
+    },
+    {
+      "target": "logData",
+      "replacement": "isRefreshOnWrite"
+    },
+    {
+      "target": "squareAndArrowDown",
+      "replacement": "capital"
+    },
+    {
+      "target": "htmlFile",
+      "replacement": "doorFrenchClosed"
+    },
+    {
+      "target": "browseButtonBottomOffset",
+      "replacement": "ollamaKit"
+    },
+    {
+      "target": "ignoreInfo",
+      "replacement": "strikeThroughAttribute"
+    },
+    {
+      "target": "lowercaseCharRegex",
+      "replacement": "zoomAction"
+    },
+    {
+      "target": "squashX",
+      "replacement": "receiveCompletionMarker"
+    },
+    {
+      "target": "atomic_add",
+      "replacement": "kVK_LeftArrow_Globe"
+    },
+    {
+      "target": "dataAccessExpirationDate",
+      "replacement": "pill"
+    },
+    {
+      "target": "watchesLabelIsHidden",
+      "replacement": "nsString"
+    },
+    {
+      "target": "pdfURL",
+      "replacement": "actionContentView"
+    },
+    {
+      "target": "crumb",
+      "replacement": "isLargeChunk"
+    },
+    {
+      "target": "acScale",
+      "replacement": "pet"
+    },
+    {
+      "target": "launchAtLogin",
+      "replacement": "extRange"
+    },
+    {
+      "target": "alphaValue",
+      "replacement": "vimeo"
+    },
+    {
+      "target": "requestedDescriptorsUUIDsSet",
+      "replacement": "minOffset"
+    },
+    {
+      "target": "arrangedItem",
+      "replacement": "flowPersistenceClosure"
+    },
+    {
+      "target": "microphoneCaptureInput",
+      "replacement": "blob"
+    },
+    {
+      "target": "xVelocityForCancel",
+      "replacement": "lArg"
+    },
+    {
+      "target": "fullCircle",
+      "replacement": "eventsWithNonStaleOutcomes"
+    },
+    {
+      "target": "bestImage",
+      "replacement": "advanceButton"
+    },
+    {
+      "target": "sysPread",
+      "replacement": "invocationArguments"
+    },
+    {
+      "target": "pictureData",
+      "replacement": "animatesFrameChanges"
+    },
+    {
+      "target": "moonphaseWaningGibbousInverse",
+      "replacement": "viaQuery"
+    },
+    {
+      "target": "foulKERNRW",
+      "replacement": "variationImageDataModel"
+    },
+    {
+      "target": "isConfigurable",
+      "replacement": "review"
+    },
+    {
+      "target": "fetchSurveyResponseError",
+      "replacement": "modalOrigin"
+    },
+    {
+      "target": "cube",
+      "replacement": "oldFont"
+    },
+    {
+      "target": "plistNode",
+      "replacement": "frontmostApplication"
+    },
+    {
+      "target": "numberRegEx",
+      "replacement": "tickPath"
+    },
+    {
+      "target": "isSysEx",
+      "replacement": "locKey"
+    },
+    {
+      "target": "currentAppIdentifier",
+      "replacement": "logSize"
+    },
+    {
+      "target": "unkeyed",
+      "replacement": "boltSlashCircle"
+    },
+    {
+      "target": "l_eq",
+      "replacement": "ksr_support_100"
+    },
+    {
+      "target": "maxFPS",
+      "replacement": "countLabel"
+    },
+    {
+      "target": "initialItemController",
+      "replacement": "fetchAction"
+    },
+    {
+      "target": "basicTypesWithSpecialFetchingNeeds",
+      "replacement": "nanoSeconds"
+    },
+    {
+      "target": "title20Bold",
+      "replacement": "fetchProjectCommentsQuery"
+    },
+    {
+      "target": "drawModeOffPath",
+      "replacement": "isStaging"
+    },
+    {
+      "target": "missingResources",
+      "replacement": "funcCall"
+    },
+    {
+      "target": "isHighlighed",
+      "replacement": "keyboardTranslation"
+    },
+    {
+      "target": "hasSingleSpaceToItsLeft",
+      "replacement": "keybind"
+    },
+    {
+      "target": "actionOnScrollBounceBottom",
+      "replacement": "viewElement"
+    },
+    {
+      "target": "sales",
+      "replacement": "rightFromViewFold"
+    },
+    {
+      "target": "wallpaperDynamicDark",
+      "replacement": "goToUpdate"
+    },
+    {
+      "target": "pickedImage",
+      "replacement": "translationsFunctionCallArgument"
+    },
+    {
+      "target": "microbe",
+      "replacement": "hadPendingLines"
+    },
+    {
+      "target": "repr",
+      "replacement": "toastAction"
+    },
+    {
+      "target": "methodInjection1",
+      "replacement": "castLabel"
+    },
+    {
+      "target": "ctrl",
+      "replacement": "gaugeMediumBadgeMinus"
+    },
+    {
+      "target": "newConfig",
+      "replacement": "similarProjects"
+    },
+    {
+      "target": "dstAddr",
+      "replacement": "floatingButtonFrame"
+    },
+    {
+      "target": "jsSymbol",
+      "replacement": "truth"
+    },
+    {
+      "target": "dock",
+      "replacement": "ellipsesBubble"
+    },
+    {
+      "target": "ovfl",
+      "replacement": "isInEditMode"
+    },
+    {
+      "target": "cP2",
+      "replacement": "innerShadowColor"
+    },
+    {
+      "target": "nChars",
+      "replacement": "todoModeMenuItem"
+    },
+    {
+      "target": "helperAppIdentifier",
+      "replacement": "browse"
+    },
+    {
+      "target": "amber",
+      "replacement": "conclusion"
+    },
+    {
+      "target": "exchange",
+      "replacement": "onlineDisplayIDs"
+    },
+    {
+      "target": "tLen",
+      "replacement": "allowFullScreen"
+    },
+    {
+      "target": "appAlias",
+      "replacement": "webhookBody"
+    },
+    {
+      "target": "todoLink",
+      "replacement": "warmUp"
+    },
+    {
+      "target": "whereRange",
+      "replacement": "monolith"
+    },
+    {
+      "target": "asyncCommand",
+      "replacement": "turtle1"
+    },
+    {
+      "target": "untouchedIndex",
+      "replacement": "rivet"
+    },
+    {
+      "target": "jsDataView",
+      "replacement": "complicationFontSize"
+    },
+    {
+      "target": "verified",
+      "replacement": "backingParamFromConfigData"
+    },
+    {
+      "target": "pipExit",
+      "replacement": "logOutput"
+    },
+    {
+      "target": "v1_3_draft26",
+      "replacement": "l_lt"
+    },
+    {
+      "target": "kVKRightOption",
+      "replacement": "xattr"
+    },
+    {
+      "target": "sliderHorizontal2Gobackward",
+      "replacement": "appEnv"
+    },
+    {
+      "target": "zoomInKeyCommand",
+      "replacement": "updatedUserWithSavedProjectsCount"
+    },
+    {
+      "target": "selectedBranchSlug",
+      "replacement": "primaryContentContainerView"
+    },
+    {
+      "target": "appVersionDetailTextView",
+      "replacement": "newBarView"
+    },
+    {
+      "target": "tz_minute",
+      "replacement": "localizedErrorMessage"
+    },
+    {
+      "target": "predecessor",
+      "replacement": "bin"
+    },
+    {
+      "target": "tooltipBodyTextForPrivacy",
+      "replacement": "rsyncArguments"
+    },
+    {
+      "target": "corpus",
+      "replacement": "wasm"
+    },
+    {
+      "target": "aboutPrivateBullet1",
+      "replacement": "reddit"
+    },
+    {
+      "target": "chunk0Length",
+      "replacement": "titleTextLabelStyle"
+    },
+    {
+      "target": "preferredModifierGroups",
+      "replacement": "allowListValue"
+    },
+    {
+      "target": "lat2",
+      "replacement": "beforeScrollingView"
+    },
+    {
+      "target": "updatedNotificationSetting",
+      "replacement": "memberAccesExpr"
+    },
+    {
+      "target": "subGroup",
+      "replacement": "childConfigExcluded"
+    },
+    {
+      "target": "clientHelloData",
+      "replacement": "toInt32"
+    },
+    {
+      "target": "kVK_ANSI_Equal",
+      "replacement": "automaticallyClearsData"
+    },
+    {
+      "target": "vcs",
+      "replacement": "arrowDownBackward"
+    },
+    {
+      "target": "TLS_RecordHeaderLength",
+      "replacement": "sysInet_ntop"
+    },
+    {
+      "target": "shouldAllowSelection",
+      "replacement": "pauseIcon"
+    },
+    {
+      "target": "isScreen3_5Inch",
+      "replacement": "stopSkeletonLayerAnimationBlock"
+    },
+    {
+      "target": "flowLayout",
+      "replacement": "markdownPreviewMiddleware"
+    },
+    {
+      "target": "symbolsDeprecatedSince1_1",
+      "replacement": "enterableNumberSet"
+    },
+    {
+      "target": "mixedIgnores",
+      "replacement": "isCustomMenuApplyToContext"
+    },
+    {
+      "target": "xPad",
+      "replacement": "missingImports"
+    },
+    {
+      "target": "allInitNames",
+      "replacement": "tornado"
+    },
+    {
+      "target": "canSave",
+      "replacement": "linkFlairRichtext"
+    },
+    {
+      "target": "l_gt",
+      "replacement": "eventsListModule"
+    },
+    {
+      "target": "allowPullingPastMaxHeight",
+      "replacement": "didReceiveAudio"
+    },
+    {
+      "target": "roughPtr",
+      "replacement": "actionSheetCancelHeight"
+    },
+    {
+      "target": "referencedIdentifier",
+      "replacement": "analyze"
+    },
+    {
+      "target": "grey",
+      "replacement": "lhsCompletion"
+    },
+    {
+      "target": "innerIndex",
+      "replacement": "sBox"
+    },
+    {
+      "target": "rewardCardContainerView",
+      "replacement": "indicesByKey"
+    },
+    {
+      "target": "superSize",
+      "replacement": "blog"
+    },
+    {
+      "target": "airpodLeft",
+      "replacement": "documentLoadingLabel"
+    },
+    {
+      "target": "dirPath",
+      "replacement": "maskImageIncomingNoTail"
+    },
+    {
+      "target": "xPoint",
+      "replacement": "rawMeasures"
+    },
+    {
+      "target": "requestRepresentation",
+      "replacement": "modulated"
+    },
+    {
+      "target": "nonCore",
+      "replacement": "lastAppliedLayoutPhysicalRect"
+    },
+    {
+      "target": "myGroup",
+      "replacement": "bot"
+    },
+    {
+      "target": "oldBox",
+      "replacement": "stepStream"
+    },
+    {
+      "target": "cronjobs",
+      "replacement": "saveFirstHtmlTemplate"
+    },
+    {
+      "target": "cArgs",
+      "replacement": "limitClause"
+    },
+    {
+      "target": "anySpace",
+      "replacement": "freezeAuthorityOption"
+    },
+    {
+      "target": "automaticBackupOnFriday",
+      "replacement": "isInferred"
+    },
+    {
+      "target": "humidifierFill",
+      "replacement": "tappedExpandableRowProperty"
+    },
+    {
+      "target": "pass",
+      "replacement": "editorFontNameKey"
+    },
+    {
+      "target": "springAnimation",
+      "replacement": "pledgedSubtitleLabelText"
+    },
+    {
+      "target": "compatibilityIssue",
+      "replacement": "rValue"
+    },
+    {
+      "target": "lime",
+      "replacement": "specEnum"
+    },
+    {
+      "target": "usePSS",
+      "replacement": "activationDate"
+    },
+    {
+      "target": "noFollow",
+      "replacement": "isKeyEvent"
+    },
+    {
+      "target": "externaldriveBadgeCheckmark",
+      "replacement": "otherCompleted"
+    },
+    {
+      "target": "firmware",
+      "replacement": "legend"
+    },
+    {
+      "target": "setMask",
+      "replacement": "toViewControllerTemp"
+    },
+    {
+      "target": "tweet",
+      "replacement": "fixPolyphonicCharSwitch"
+    },
+    {
+      "target": "arrowTipXOrigin",
+      "replacement": "zoomInScale"
+    },
+    {
+      "target": "proxyEnable",
+      "replacement": "individualFetchEndTime"
+    },
+    {
+      "target": "redundantBreak",
+      "replacement": "moonphaseWaningGibbous"
+    },
+    {
+      "target": "bg_info_100",
+      "replacement": "value2_repeat"
+    },
+    {
+      "target": "fullpathsshkeys",
+      "replacement": "dimmedBackgroundColor"
+    },
+    {
+      "target": "existingPaymentMethods",
+      "replacement": "cocoaStatusBar"
+    },
+    {
+      "target": "goToURL",
+      "replacement": "recommendedParams"
+    },
+    {
+      "target": "checklistChecked",
+      "replacement": "updatedFriendToFollowed"
+    },
+    {
+      "target": "wineIn",
+      "replacement": "permittedArrowDirection"
+    },
+    {
+      "target": "pinc",
+      "replacement": "retriesDescription"
+    },
+    {
+      "target": "glAnimation",
+      "replacement": "sour"
+    },
+    {
+      "target": "danMuProvider",
+      "replacement": "selectableEventLoop"
+    },
+    {
+      "target": "caLayerContentsFilter",
+      "replacement": "kVKOption"
+    },
+    {
+      "target": "menuLaunchAtLoginButton",
+      "replacement": "hasHandler"
+    },
+    {
+      "target": "subStructDef",
+      "replacement": "timezoneAbbreviationStyle"
+    },
+    {
+      "target": "colorPresentDelay",
+      "replacement": "megabyte"
+    },
+    {
+      "target": "cmd",
+      "replacement": "hashAppVersion"
+    },
+    {
+      "target": "radix16table_lowercase",
+      "replacement": "hasRest_p"
+    },
+    {
+      "target": "menuBarStatusItemFilledImage",
+      "replacement": "newDict"
+    },
+    {
+      "target": "getTheme",
+      "replacement": "jump"
+    },
+    {
+      "target": "cpus",
+      "replacement": "mainDevice"
+    },
+    {
+      "target": "legacy_disabledEngineNamesPrefsKey",
+      "replacement": "ksr_celebrate_500"
+    },
+    {
+      "target": "swiftUIPropertyWrapper",
+      "replacement": "isRadiating"
+    },
+    {
+      "target": "jsSet",
+      "replacement": "colorDescriptor"
+    },
+    {
+      "target": "unusedBits",
+      "replacement": "activelyExploitedCVEsMajorUpgradeSLA"
+    },
+    {
+      "target": "equalIndex",
+      "replacement": "topMostViewController"
+    },
+    {
+      "target": "isOpEqual",
+      "replacement": "erroredBackingsCount"
+    },
+    {
+      "target": "isClockwise",
+      "replacement": "depType"
+    },
+    {
+      "target": "body16Bold",
+      "replacement": "isStartingPhase"
+    }
+  ]
+}
