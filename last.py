@@ -728,9 +728,79 @@ def _rename_and_add_wrapper(src: str, *, name: str, parent_type: Optional[str], 
         j += 1
     if end_body == -1: return src, False
     access = next((t for t in modifiers if t in {"public","internal","fileprivate","private","open"}), "")
+    # Move certain attributes from implementation to wrapper:
+    # - @IBAction, @IBSegueAction, and any @...Actor (e.g., @MainActor)
+    # We *remove* them from just above / inline with the obfImpl_ decl and re-attach to the wrapper header.
+    attrs_text = ""
+    try:
+        # Start of "func obfImpl_..." header line
+        func_line_start = new_src.rfind("\n", 0, m2.start(1)) + 1
+
+        # --- (A) Gather contiguous attribute lines directly above the impl that start with '@'
+        scan_pos = func_line_start - 1
+        raw_attr_lines = []
+        while scan_pos > 0:
+            prev_nl = new_src.rfind("\n", 0, scan_pos)
+            line_start = prev_nl + 1
+            line = new_src[line_start:scan_pos].rstrip()
+            if re.match(r"^\s*@[\w:]+", line):
+                raw_attr_lines.append((line_start, scan_pos, line.strip()))
+                scan_pos = prev_nl
+                continue
+            # allow blank lines within the attribute cluster
+            if not line.strip():
+                scan_pos = prev_nl
+                continue
+            break
+
+        # --- (B) Gather inline attributes on the same line BEFORE 'func'
+        inline_start = func_line_start
+        inline_end = m2.start(1)  # start of 'func'
+        inline_prefix = new_src[inline_start:inline_end]
+        inline_attrs = []
+        for m in re.finditer(r"@[\w:]+", inline_prefix):
+            inline_attrs.append((inline_start + m.start(), inline_start + m.end(), m.group(0)))
+
+        # Filter which attributes are transferable
+        def _is_transferable(attr_text: str) -> bool:
+            return bool(re.match(r"^@(?:IBAction|IBSegueAction|\w+Actor)\b", attr_text.strip()))
+
+        to_move_lines = [t for t in (raw_attr_lines or []) if _is_transferable(t[2])]
+        to_move_inline = [t for t in (inline_attrs or []) if _is_transferable(t[2])]
+
+        # Build attrs_text from the collected attributes, preserving order: (above lines) then (inline)
+        collected_texts = []
+        if to_move_lines:
+            collected_texts.extend([t[2] for t in to_move_lines])
+        if to_move_inline:
+            collected_texts.extend([t[2] for t in to_move_inline])
+        if collected_texts:
+            attrs_text = "\n".join(collected_texts)
+
+        # Remove the attributes from source (process from bottom to top to keep indices valid)
+        # 1) Remove inline attributes
+        for start_i, end_i, _ in sorted(to_move_inline, key=lambda x: x[0], reverse=True):
+            # Also strip any trailing whitespace immediately right after the attribute token for cleanliness.
+            tail = new_src[end_i:m2.start(1)]
+            # trim leading spaces in the tail
+            trim = len(tail) - len(tail.lstrip())
+            new_src = new_src[:start_i] + new_src[end_i + trim:]
+            # Adjust m2 positions because new_src changed length only before m2.start(1)
+            delta = (end_i + trim) - start_i
+            m2 = re.search(r'(\bfunc\s+)' + re.escape(impl) + r'(\s*\()', new_src, re.MULTILINE)
+            if not m2:
+                raise RuntimeError("failed to re-find impl header after inline attribute removal")
+
+        # 2) Remove preceding attribute lines
+        for start_i, end_i, _ in reversed(to_move_lines):
+            new_src = new_src[:start_i] + new_src[end_i:]
+    except Exception:
+        attrs_text = ""
     ret = _swift_type(return_type)
-    wrapper_hdr = f"{access+' ' if access else ''}{'static ' if is_static and parent_type else ''}func {name}({params_src})"
-    if ret != "Void": wrapper_hdr += f" -> {ret}"
+    header_prefix = (attrs_text + "\n") if attrs_text else ""
+    wrapper_hdr = header_prefix + f"{access+' ' if access else ''}{'static ' if is_static and parent_type else ''}func {name}({params_src})"
+    if ret != "Void":
+        wrapper_hdr += f" -> {ret}"
     arg_names = _param_var_names(params_src)
     call_args = (["self"] if parent_type and not is_static else []) + arg_names
     call_joined = ", ".join(call_args)
