@@ -34,8 +34,7 @@ def dump_json(path: str, data) -> None: write_text(path, json.dumps(data, ensure
 def dump_text(path: str, lines: List[str]) -> None: write_text(path, "\n".join(lines) + ("\n" if lines else ""))
 
 # ---------- precompiled regex (module scope) ----------
-# Updated regex to capture optional generics after type name
-TYPE_DECL_RE = re.compile(r"^\s*(?:@[\w:]+\s*)*\s*(?P<mods>(?:\w+\s+)*)(?P<tkind>class|struct|enum|actor|extension|protocol)\s+(?P<type_name>\w+)(?P<generics>\s*<[^>]+>)?")
+TYPE_DECL_RE = re.compile(r"^\s*(?:@[\w:]+\s*)*\s*(?P<mods>(?:\w+\s+)*)(?P<tkind>class|struct|enum|actor|extension|protocol)\s+(?P<type_name>\w+)(?P<generics>\s*<[^>]+>)?", re.MULTILINE)
 FUNC_DECL_RE = re.compile(r"^\s*(?:@[\w:]+\s*)*\s*(?P<mods>(?:\w+\s+)*)func\s+(?P<name>\w+)\s*(?:<[^>]+>)?\s*\((?P<params>[^)]*)\)\s*(?:(?:async|re?throws)\s*)*(?:->\s*(?P<ret>[^\{]+))?")
 
 # ---------- argument parsing ----------
@@ -67,7 +66,16 @@ def build_arg_parser() -> argparse.ArgumentParser:
     ap.add_argument("--skip-external-protocol-reqs", action="store_true", help="Skip functions that implement requirements of protocols declared OUTSIDE this project (default: on).")
     ap.add_argument("--allow-internal-protocol-reqs", action="store_true", help="Allow functions that implement requirements of protocols declared INSIDE this project (default: off).")
     ap.add_argument("--skip-external-protocol-extension-members", action="store_true", help="When an extension adds conformance to an EXTERNAL protocol (extension T: P), skip all functions in that extension (default: on).")
-    ap.set_defaults(skip_external_extensions=True, skip_external_protocol_reqs=True, allow_internal_protocol_reqs=True, skip_external_protocol_extension_members=True)
+    ap.set_defaults(
+        skip_external_extensions=True,
+        skip_external_protocol_reqs=True,
+        allow_internal_protocol_reqs=True,
+        skip_external_protocol_extension_members=True,
+        perfile_inject=True,
+        overwrite=True,
+        include_packages=True,
+        no_skip_ui=True
+    )
     return ap
 # ---------- new: collect local declared types ----------
 def collect_local_declared_types(project_root: str, *, include_packages: bool, debug: bool) -> set:
@@ -249,10 +257,35 @@ def _has_param_default(params_src: str) -> bool:
     return False
 
 # --- Protocol helpers ---
+
 def _strip_comments(text: str) -> str:
     # remove /* ... */ then // ...
     text = re.sub(r"/\*.*?\*/", "", text, flags=re.DOTALL)
     text = re.sub(r"//.*?$", "", text, flags=re.MULTILINE)
+    return text
+
+def _strip_comments_preserve_layout(text: str) -> str:
+    """
+    Remove comments but preserve newlines/character positions so brace depth and
+    line-based parsing remain stable. Non-newline characters inside comments are
+    replaced with spaces. This helps the scanner ignore any 'func ...' patterns
+    that appear inside comments without breaking depth tracking.
+    """
+    # Block comments: keep '\n', replace other characters with spaces
+    def _repl_block(m: re.Match) -> str:
+        s = m.group(0)
+        return "".join("\n" if ch == "\n" else " " for ch in s)
+    text = re.sub(r"/\*.*?\*/", _repl_block, text, flags=re.DOTALL)
+
+    # Line comments: replace everything from '//' to end-of-line with spaces (preserve newline)
+    def _repl_line(m: re.Match) -> str:
+        s = m.group(0)
+        # Preserve the ending newline if present; otherwise make an equal-length spaces run
+        if s.endswith("\n"):
+            return " " * (len(s) - 1) + "\n"
+        return " " * len(s)
+
+    text = re.sub(r"//.*?$", _repl_line, text, flags=re.MULTILINE)
     return text
 
 def _find_protocol_blocks(text: str) -> List[Dict[str, str]]:
@@ -342,10 +375,16 @@ def scan_swift_functions(
     pending_attrs: List[str] = []  # carries attributes like @MainActor that may precede declarations
     for abs_path in files:
         rel_path = os.path.relpath(abs_path, project_root)
-        try: content = read_text(abs_path)
-        except Exception: continue
+        try:
+            content = read_text(abs_path)
+        except Exception:
+            continue
+        # Use a comment-stripped view for scanning so any 'func ...' inside comments is ignored.
+        # Newlines/positions are preserved to keep brace-depth tracking stable.
+        scan_text = _strip_comments_preserve_layout(content)
+
         brace, type_stack = 0, []
-        for line in content.splitlines():
+        for line in scan_text.splitlines():
             stripped = line.strip()
             # capture any leading attributes like @MainActor on this line
             attrs_on_line = re.findall(r"@([\w:]+)", line)
@@ -398,23 +437,36 @@ def scan_swift_functions(
                     while type_stack and brace <= type_stack[-1][1]:
                         type_stack.pop()
                     continue
-                # Only collect functions that are *top-level* inside the current type/extension body.
-                # If inside a type, the function must appear at exactly one brace deeper than the type's opening.
+
+                # Compute depth after accounting for any braces present on THIS line.
+                open_cnt = line.count("{")
+                close_cnt = line.count("}")
+                brace_after = brace + open_cnt - close_cnt
+                same_line_opens_body = ("{" in line)
+
                 if type_stack:
-                    # Current depth must be the immediate body of the innermost type (not nested inside another scope).
-                    if brace != type_stack[-1][1] + 1:
-                        # Skip local/inner functions inside closures or nested scopes
-                        brace += line.count("{") - line.count("}")
+                    type_depth = type_stack[-1][1]
+                    # Accept if either:
+                    #  - current depth is exactly inside the type body, OR
+                    #  - after applying this line's braces it becomes exactly inside, OR
+                    #  - we're at the type header line depth and this line opens the body.
+                    if not (
+                        brace == type_depth + 1
+                        or brace_after == type_depth + 1
+                        or (brace == type_depth and same_line_opens_body)
+                    ):
+                        # Not at the immediate type body → treat as nested/local and skip
+                        brace = brace_after
                         while type_stack and brace <= type_stack[-1][1]:
                             type_stack.pop()
                         continue
-                # (If there is no type on the stack, allow true top-level free functions when brace == 0)
-                elif brace != 0:
-                    # Skip functions not at true file top-level
-                    brace += line.count("{") - line.count("}")
-                    while type_stack and brace <= type_stack[-1][1]:
-                        type_stack.pop()
-                    continue
+                else:
+                    # No enclosing type: allow only true file top-level functions
+                    if not (brace == 0 or brace_after == 0 or (brace == 0 and same_line_opens_body)):
+                        brace = brace_after
+                        while type_stack and brace <= type_stack[-1][1]:
+                            type_stack.pop()
+                        continue
                 mods = (mfunc.group('mods') or '').split()
                 name, raw_params, ret = mfunc.group('name'), mfunc.group('params') or "", (mfunc.group('ret') or '').strip() or None
                 # --- NEW: detect function-level global-actor annotation
@@ -647,6 +699,7 @@ def build_perfile_runtime(file_id: str, routes: List[str], max_params: int) -> s
         "  private static func install() {"] + [f"    {r}" for r in routes] + [
         "  }",
         "  private static func ensure() { if !didInstall { didInstall = true; install() } }",
+        "",
         "  @discardableResult",
         "  static func register(_ key: String, _ fn: @escaping ([Any]) throws -> Any, overwrite: Bool = false) -> Bool {",
         "    if !overwrite, routes[key] != nil { return false }",
@@ -702,115 +755,160 @@ def inject_or_replace_block(original_text: str, block_text: str) -> str:
     if start != -1 and end != -1:
         return original_text[:start] + block_text + original_text[end + len(OBF_END):]
     return block_text + "\n\n" + original_text
-
 def _rename_and_add_wrapper(src: str, *, name: str, parent_type: Optional[str], is_static: bool, params_src: str, return_type: Optional[str], route_key: str, file_id: str, modifiers: List[str]) -> Tuple[str, bool]:
+    """
+    Preserve declaration-leading attributes (e.g., @IBAction, @IBSegueAction, @...Actor) by re-applying them to the
+    generated wrapper function, while removing them from the implementation function. This version is careful to:
+      - Extract attribute *tokens* only (e.g., "@IBAction"), not whole lines.
+      - Never touch parameter attributes such as `@escaping` or `@Sendable`.
+      - Preserve line breaks when removing attribute lines to avoid token concatenation like `@bescaping`.
+    """
+    lines = src.splitlines(keepends=True)
+    # func decl matcher: allow any number of attribute tokens immediately before `func`
+    func_pat = re.compile(r"^\s*(?:@[\w:]+\s*)*\s*func\s+" + re.escape(name) + r"\s*\(")
+    func_idx = -1
+    for i, line in enumerate(lines):
+        if func_pat.match(line):
+            func_idx = i
+            break
+    if func_idx == -1:
+        impl = f"obfImpl_{name}"
+        func_pat2 = re.compile(r"^\s*(?:@[\w:]+\s*)*\s*func\s+" + re.escape(impl) + r"\s*\(")
+        for i, line in enumerate(lines):
+            if func_pat2.match(line):
+                return src, False
+        return src, False
+
+    # --- Collect declaration-leading attribute *tokens* ---
+    def _attr_tokens_from_line(s: str) -> List[str]:
+        # Only tokens starting with '@' at line-start or preceded by whitespace; do not pick up parameter attributes
+        return re.findall(r"(?:(?<=^)@|(?<=\s)@)[\w:]+", s)
+
+    # tokens on the same line as `func`
+    inline_tokens = _attr_tokens_from_line(lines[func_idx])
+
+    # tokens on the few lines immediately above the function decl (pure-attribute lines)
+    above_tokens: List[str] = []
+    above_attr_line_idx: List[int] = []
+    for j in range(func_idx - 1, max(-1, func_idx - 6), -1):
+        raw = lines[j]
+        stripped = raw.strip()
+        if not stripped:
+            # empty line: keep scanning upward
+            continue
+        if stripped.startswith("@"):
+            # Treat as an attribute-only line **only** if the whole line is just an attribute token
+            # (optionally with parentheses), not a declaration like `@Published var ...`.
+            if re.match(r"^\s*@[\w:]+(?:\s*\([^)]*\))?\s*$", stripped):
+                toks = _attr_tokens_from_line(raw)
+                if toks:
+                    above_tokens.extend(toks)
+                    above_attr_line_idx.append(j)
+                    continue
+            # Otherwise it's something like `@Published var ...` → stop; do not consume it
+            break
+        # hit a non-attribute line → stop
+        break
+
+    # We only preserve declaration-leading attributes that should stay on the wrapper
+    def _is_preserved(tok: str) -> bool:
+        return tok in ("@IBAction", "@IBSegueAction") or tok.endswith("Actor")
+
+    preserved = [t for t in (above_tokens + inline_tokens) if _is_preserved(t)]
+
+    # --- Build the implementation function line: remove only the preserved tokens from the decl line
+    orig_func_line = lines[func_idx]
+    new_func_line = orig_func_line
+    for tok in preserved:
+        # Replace token with a single space boundary-safe; keep surrounding whitespace
+        new_func_line = re.sub(rf"(?:(?<=^)\s*|\s+){re.escape(tok)}(?=\s|$)", " ", new_func_line)
+
+    # Rename to obfImpl_<name>
     impl = f"obfImpl_{name}"
-    if re.search(r'\bfunc\s+' + re.escape(impl) + r'\s*\(', src, re.MULTILINE): return src, False
-    pat = re.compile(r'(\bfunc\s+)' + re.escape(name) + r'(\s*\()')
-    new_src, nsubs = pat.subn(r'\1' + impl + r'\2', src, count=1)
-    if nsubs == 0: return src, False
-    m2 = re.search(r'(\bfunc\s+)' + re.escape(impl) + r'(\s*\()', new_src, re.MULTILINE)
-    if not m2: return src, False
+    if re.search(r"\bfunc\s+" + re.escape(impl) + r"\s*\(", src, re.MULTILINE):
+        return src, False
+    new_func_line_renamed, nsubs = re.subn(r"(\bfunc\s+)" + re.escape(name) + r"(\s*\()", r"\1" + impl + r"\2", new_func_line, count=1)
+    if nsubs == 0:
+        return src, False
+
+    # Reconstruct lines: replace function line; for attribute-only lines above, **preserve the line break**
+    # by replacing the whole line with just a newline so previous/next tokens never concatenate.
+    new_lines: List[str] = []
+    above_attr_set = set(above_attr_line_idx)
+    for idx, l in enumerate(lines):
+        if idx == func_idx:
+            new_lines.append(new_func_line_renamed)
+        elif idx in above_attr_set:
+            # keep a single newline (or the original line ending if present)
+            new_lines.append("\n" if l.endswith("\n") else l[:0])
+        else:
+            new_lines.append(l)
+    new_src = "".join(new_lines)
+
+    # If access modifier is `private`, relax to `fileprivate` for the impl (same heuristic as before)
+    m2 = re.search(r"(\bfunc\s+)" + re.escape(impl) + r"(\s*\()", new_src, re.MULTILINE)
+    if not m2:
+        return src, False
     if 'private' in modifiers:
-        prev_brace_pos = new_src.rfind("}", 0, m2.start(1))
+        prev_brace_pos = new_src.rfind('}', 0, m2.start(1))
         search_start = prev_brace_pos + 1 if prev_brace_pos != -1 else 0
         modifier_block = new_src[search_start:m2.start(1)]
-        new_modifier_block, rep = re.subn(r'\bprivate\b', 'fileprivate', modifier_block)
-        if rep == 0: return src, False
-        new_src = new_src[:search_start] + new_modifier_block + new_src[m2.start(1):]
-    open_brace = new_src.find("{", m2.end(2))
-    if open_brace == -1: return src, False
-    brace, j, end_body = 1, open_brace + 1, -1
-    while j < len(new_src):
-        if new_src[j] == '{': brace += 1
-        elif new_src[j] == '}': brace -= 1
-        if brace == 0: end_body = j; break
-        j += 1
-    if end_body == -1: return src, False
-    access = next((t for t in modifiers if t in {"public","internal","fileprivate","private","open"}), "")
-    # Move certain attributes from implementation to wrapper:
-    # - @IBAction, @IBSegueAction, and any @...Actor (e.g., @MainActor)
-    # We *remove* them from just above / inline with the obfImpl_ decl and re-attach to the wrapper header.
-    attrs_text = ""
-    try:
-        # Start of "func obfImpl_..." header line
-        func_line_start = new_src.rfind("\n", 0, m2.start(1)) + 1
-
-        # --- (A) Gather contiguous attribute lines directly above the impl that start with '@'
-        scan_pos = func_line_start - 1
-        raw_attr_lines = []
-        while scan_pos > 0:
-            prev_nl = new_src.rfind("\n", 0, scan_pos)
-            line_start = prev_nl + 1
-            line = new_src[line_start:scan_pos].rstrip()
-            if re.match(r"^\s*@[\w:]+", line):
-                raw_attr_lines.append((line_start, scan_pos, line.strip()))
-                scan_pos = prev_nl
-                continue
-            # allow blank lines within the attribute cluster
-            if not line.strip():
-                scan_pos = prev_nl
-                continue
-            break
-
-        # --- (B) Gather inline attributes on the same line BEFORE 'func'
-        inline_start = func_line_start
-        inline_end = m2.start(1)  # start of 'func'
-        inline_prefix = new_src[inline_start:inline_end]
-        inline_attrs = []
-        for m in re.finditer(r"@[\w:]+", inline_prefix):
-            inline_attrs.append((inline_start + m.start(), inline_start + m.end(), m.group(0)))
-
-        # Filter which attributes are transferable
-        def _is_transferable(attr_text: str) -> bool:
-            return bool(re.match(r"^@(?:IBAction|IBSegueAction|\w+Actor)\b", attr_text.strip()))
-
-        to_move_lines = [t for t in (raw_attr_lines or []) if _is_transferable(t[2])]
-        to_move_inline = [t for t in (inline_attrs or []) if _is_transferable(t[2])]
-
-        # Build attrs_text from the collected attributes, preserving order: (above lines) then (inline)
-        collected_texts = []
-        if to_move_lines:
-            collected_texts.extend([t[2] for t in to_move_lines])
-        if to_move_inline:
-            collected_texts.extend([t[2] for t in to_move_inline])
-        if collected_texts:
-            attrs_text = "\n".join(collected_texts)
-
-        # Remove the attributes from source (process from bottom to top to keep indices valid)
-        # 1) Remove inline attributes
-        for start_i, end_i, _ in sorted(to_move_inline, key=lambda x: x[0], reverse=True):
-            # Also strip any trailing whitespace immediately right after the attribute token for cleanliness.
-            tail = new_src[end_i:m2.start(1)]
-            # trim leading spaces in the tail
-            trim = len(tail) - len(tail.lstrip())
-            new_src = new_src[:start_i] + new_src[end_i + trim:]
-            # Adjust m2 positions because new_src changed length only before m2.start(1)
-            delta = (end_i + trim) - start_i
-            m2 = re.search(r'(\bfunc\s+)' + re.escape(impl) + r'(\s*\()', new_src, re.MULTILINE)
+        new_modifier_block, rep = re.subn(r"\bprivate\b", "fileprivate", modifier_block)
+        if rep > 0:
+            new_src = new_src[:search_start] + new_modifier_block + new_src[m2.start(1):]
+            m2 = re.search(r"(\bfunc\s+)" + re.escape(impl) + r"(\s*\()", new_src, re.MULTILINE)
             if not m2:
-                raise RuntimeError("failed to re-find impl header after inline attribute removal")
+                return src, False
 
-        # 2) Remove preceding attribute lines
-        for start_i, end_i, _ in reversed(to_move_lines):
-            new_src = new_src[:start_i] + new_src[end_i:]
-    except Exception:
-        attrs_text = ""
+    # Figure out insertion point (closing brace of the parent type body)
+    insert_at = -1
+    if parent_type:
+        impl_pos = m2.start(1)
+        type_pat = re.compile(
+            rf"^\s*(?:@[\w:]+\s*)*(?:public|internal|fileprivate|private|open)?\s*(?:final\s+)?"
+            rf"(class|struct|enum|actor|extension)\s+{re.escape(parent_type)}\b[\s\S]*?\{{",
+            re.MULTILINE | re.DOTALL,
+        )
+        for match in type_pat.finditer(new_src):
+            open_brace_pos = match.end() - 1
+            depth, k = 1, open_brace_pos + 1
+            body_start_pos = k
+            body_end_pos = -1
+            while k < len(new_src):
+                ch = new_src[k]
+                if ch == '{':
+                    depth += 1
+                elif ch == '}':
+                    depth -= 1
+                    if depth == 0:
+                        body_end_pos = k
+                        break
+                k += 1
+            if body_end_pos != -1 and body_start_pos <= impl_pos < body_end_pos:
+                insert_at = body_end_pos
+                break
+    if insert_at == -1:
+        return src, False
+
     ret = _swift_type(return_type)
-    header_prefix = (attrs_text + "\n") if attrs_text else ""
-    wrapper_hdr = header_prefix + f"{access+' ' if access else ''}{'static ' if is_static and parent_type else ''}func {name}({params_src})"
+    access = next((t for t in modifiers if t in {"public","internal","fileprivate","private","open"}), "")
+    wrapper_hdr = f"{access+' ' if access else ''}{'static ' if is_static and parent_type else ''}func {name}({params_src})"
     if ret != "Void":
         wrapper_hdr += f" -> {ret}"
+
     arg_names = _param_var_names(params_src)
     call_args = (["self"] if parent_type and not is_static else []) + arg_names
     call_joined = ", ".join(call_args)
     call_prefix = f'("{route_key}"{", " if call_joined else ""}{call_joined})'
+
     if ret != "Void":
-        body = f'{{\n  return try! OBFF{file_id}.call{call_prefix}\n}}'
+        body = f"{{\n  return try! OBFF{file_id}.call{call_prefix}\n}}"
     else:
-        body = f'{{\n  try! OBFF{file_id}.callVoid{call_prefix}\n}}'
-    wrapper = f"\n\n{wrapper_hdr}\n{body}\n"
-    return new_src[:end_body+1] + wrapper + new_src[end_body+1:], True
+        body = f"{{\n  try! OBFF{file_id}.callVoid{call_prefix}\n}}"
+
+    attrs_prefix = "".join(a + "\n" for a in preserved)
+    wrapper = f"\n\n{attrs_prefix}{wrapper_hdr}\n{body}\n"
+    return new_src[:insert_at] + wrapper + new_src[insert_at:], True
 
 def inject_per_file(file_abs: str, file_rel: str, targets: List[Dict], *, debug: bool, dry_run: bool, max_params: int, skip_external_extensions: bool, skip_external_protocol_reqs: bool, allow_internal_protocol_reqs: bool, skip_external_protocol_extension_members: bool) -> Tuple[bool, int]:
     if not targets: return (False, 0)
