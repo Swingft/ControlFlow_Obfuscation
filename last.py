@@ -693,12 +693,12 @@ def build_perfile_runtime(file_id: str, routes: List[str], max_params: int) -> s
     enum_name = f"OBFF{file_id}"
     lines = [
         OBF_BEGIN,
-        f"fileprivate enum {enum_name} {{",
-        "  static var routes: [String: ([Any]) throws -> Any] = [:]",
-        "  private static var didInstall = false",
-        "  private static func install() {"] + [f"    {r}" for r in routes] + [
+        f"actor {enum_name} {{",
+        "  static private var routes: [String: ([Any]) throws -> Any] = [:]",
+        "  static private var didInstall = false",
+        "  static private func install() {"] + [f"    {r}" for r in routes] + [
         "  }",
-        "  private static func ensure() { if !didInstall { didInstall = true; install() } }",
+        "  static private func ensure() { if !didInstall { didInstall = true; install() } }",
         "",
         "  @discardableResult",
         "  static func register(_ key: String, _ fn: @escaping ([Any]) throws -> Any, overwrite: Bool = false) -> Bool {",
